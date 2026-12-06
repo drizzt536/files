@@ -1,6 +1,6 @@
 #!/usr/bin/env js
 /**
- * image-download.js v2.0.0 (c) | Copyright 2024-2026 Daniel E. Janusch
+ * image-download.js v2.0.1 (c) | Copyright 2024-2026 Daniel E. Janusch
  *
  * download any image from the current page, convert to canvas, or find the data URI.
  *
@@ -53,6 +53,7 @@
 		// returns a canvas, or throws an error. can't convert from URI string
 
 		switch (obj?.constructor?.name) {
+			case "HTMLImageElement"  : return imageToCanvas(obj)
 			case "Image"             : return imageToCanvas(obj)
 			case "ImageData"         : return _toCanvas(obj, "width"       , "height"       , "putImageData")
 			case "ImageBitmap"       : return _toCanvas(obj, "width"       , "height"       , "drawImage")
@@ -60,10 +61,11 @@
 			case "HTMLCanvasElement" : return obj
 		}
 
-		throw Error(`cannot synchronously convert to canvas from "${
-			typeof obj === "string" ?
-				"URI" :
-				"unknown format"
+		throw Error(`cannot synchronously convert to canvas from ${
+			typeof obj === "string" ? "URI" :
+			obj === undefined ? "undefined" :
+			obj === null      ? "null"      :
+			`unknown format '${obj?.constructor?.name ?? "unknown type"}'`
 		}.`)
 	}
 
