@@ -47,7 +47,7 @@
 		return canvas
 	}
 
-	let imageToCanvas = obj => _toCanvas(obj, "naturalWidth", "naturalHeight", "drawImage"   )
+	let imageToCanvas = obj => _toCanvas(obj, "naturalWidth", "naturalHeight", "drawImage")
 
 	function convertToCanvas(obj) {
 		// returns a canvas, or throws an error. can't convert from URI string
